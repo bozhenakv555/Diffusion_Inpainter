@@ -1,0 +1,13 @@
+#virtualne prostredie Python
+.venv/
+__pycache__/
+
+#trenovacie dáta a vahy modelu
+data/
+weights/
+*.pth
+*.onnx
+
+#nastavenia editora a systemu
+.vscode/
+.DS_Store
