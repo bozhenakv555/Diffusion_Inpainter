@@ -1,10 +1,10 @@
 import torch
 class DiffusionAlg:
     #default parameters from DDPM (ho et al., 2020, section 4)
-    def __init__(self, step_num: int = 1000, beta_start: float = 0.0001, beta_end: float = 0.02, comp_device: str = "cpu"): 
-        self.step_num = step_num #T
+    def __init__(self, timesteps_num: int = 1000, beta_start: float = 0.0001, beta_end: float = 0.02, comp_device: str = "cpu"): 
+        self.timestep_num = timesteps_num #T
         self.comp_device = comp_device
-        self.betas = torch.linspace(beta_start, beta_end, step_num, device=comp_device) #1D tensor - betas (variance schedule: added noise intensity) for t from 0 to T-1
+        self.betas = torch.linspace(beta_start, beta_end, timesteps_num, device=comp_device) #1D tensor - betas (variance schedule: added noise intensity) for t from 0 to T-1
         self.alphas = 1.0 - self.betas
         self.alphas_cumulative = torch.cumprod(self.alphas, dim=0) #cumulative signal keeping factor: alpha_bar_t = celkovy sucin self.alphas (1D tensor (shape: [T])); dim=0 targets its first and only axis (0-indexed), as dim=1 doesn't exist
         
@@ -21,7 +21,7 @@ class DiffusionAlg:
 
         #get signal sqrt(alpha_bar_t) and noise sqrt(1 - alpha_bar_t) scales reshaped to [B, 1, 1, 1]
         signal_scale = self.signal_weights[timesteps4batch].reshape(batch_size, 1, 1, 1) #convert 1D [B] to 4D tensor [B, 1, 1, 1] ready to multiply with [B, C, H, W]
-        noise_scale = self.noise_weights[timesteps4batch].reshape(batch_size, 1, 1, 1) #tensor1[tensor2] - fancy indexing: we`re picking weights only for specific timesteps for specific imgs of the current batch
+        noise_scale = self.noise_weights[timesteps4batch].reshape(batch_size, 1, 1, 1) #tensor1[tensor2] - fancy indexing: we're picking weights only for specific timesteps for specific imgs of the current batch
 
         #forward step: x_t = sqrt(alpha_bar_t) * x_0 + sqrt(1 - alpha_bar_t) * epsilon
         noisy_images = signal_scale * clean_images + noise_scale * noise

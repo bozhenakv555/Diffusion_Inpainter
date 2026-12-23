@@ -2,7 +2,7 @@
 .venv/
 __pycache__/
 
-#trenovacie dáta a vahy modelu
+#trenovacie data a vahy modelu
 data/
 weights/
 *.pth
