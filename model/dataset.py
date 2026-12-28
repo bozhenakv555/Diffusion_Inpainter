@@ -49,7 +49,7 @@ class InpaintingDataset(Dataset): #inherits from imported pytorch Dataset class
         ])
 
     def __len__(self):
-     return len(self.image_paths)
+        return len(self.image_paths)
 
     def __getitem__(self, idx: int): #dunder method - lets us use dataset[idx] like a normal list/array; Dataset calls this automatically whenever it needs the idx-th image (returns x_0, mask, x_masked)
         image = Image.open(self.image_paths[idx]).convert("RGB") #open image on givn index as 3-channel RGB

@@ -15,7 +15,7 @@ class DoubleConvReLU(nn.Module):
             nn.ReLU(inplace=True),
         )
 
-    #spusti sa automaticky ked niekde zavolame self.net(x)
+    #spusti sa automaticky ked niekde zavolame self.enc(x)
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.net(x)
 
@@ -96,6 +96,6 @@ class UNet(nn.Module):
 if __name__ == "__main__":
     model = UNet(in_ch=8, out_ch=3) #vytvori objekt siete
     fake_input = torch.randn(2, 8, 128, 128) #2 nahodne "obrazky", 8 kanalov, 128x128 px
-    out = model(fake_input) #potajomky zavola model.forward(fake_input)
+    out = model(fake_input) #potajomky zavola model.forward(fake_input)(pomocou model.__call__)
     print("Input shape: ", fake_input.shape) #ma byt [2, 8, 128, 128]
     print("Output shape:", out.shape) #ma byt [2, 3, 128, 128]

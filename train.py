@@ -1,3 +1,4 @@
+import os #na vytvorenie priecinka pre checkpoints
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -10,9 +11,9 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu") #pouzi gpu ak je dostupne, inak cpu
     print("Training on:", device)
 
-    dataset_path = "D:/diffusion_inpainting/data"
+    dataset_path = "D:/diffusion_inpainting/data/trainPlaces365"
     patch_size = 128
-    batch_size = 1
+    batch_size = 4
     epochs = 50
     timesteps_num = 1000 #T
 
@@ -28,6 +29,7 @@ def train():
 
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate) #optimizer (Adam) upravuje vahy siete na zaklade gradientov
 
+    os.makedirs("checkpoints", exist_ok=True) #vytvori priecinok checkpoints ak este neexistuje (exist_ok=True aby nepadlo ak uz tam je)
     model.train() #prepne siet do trenovacieho rezimu
     for epoch in range(epochs):
         total_loss = 0.0
@@ -64,6 +66,11 @@ def train():
 
         avg_loss = total_loss / len(loader)
         print(f"Epoch [{epoch+1}/{epochs}] | Loss: {avg_loss:.4f}")
+
+        #kazdych 5 epoch ulozime priebezne vahy (checkpoint) aby sme neprisli o progres ak trening spadne alebo ho prerusime
+        if (epoch + 1) % 5 == 0: #+1 lebo epoch zacina od 0, % 5 == 0 znamena delitelne 5 bezo zvysku
+            torch.save(model.state_dict(), f"checkpoints/unet_epoch_{epoch+1}.pth")
+            print(f"Checkpoint saved: checkpoints/unet_epoch_{epoch+1}.pth")
 
     #ulozenie natrenovanych vah
     torch.save(model.state_dict(), "test_unet_weights.pth")

@@ -32,7 +32,7 @@ if __name__ == "__main__":
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Running forward diffusion test on: {device}")
 
-    diff = DiffusionAlg(step_num=1000, comp_device=device)
+    diff = DiffusionAlg(timesteps_num=1000, comp_device=device)
 
     #dummy batch of 4 white images (all pixel values = 1.0, so initial mean = 1.0, variance = 0.0)
     dummy_images = torch.ones(4, 3, 128, 128, device=device)
