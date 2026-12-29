@@ -99,3 +99,5 @@ if __name__ == "__main__":
     out = model(fake_input) #potajomky zavola model.forward(fake_input)(pomocou model.__call__)
     print("Input shape: ", fake_input.shape) #ma byt [2, 8, 128, 128]
     print("Output shape:", out.shape) #ma byt [2, 3, 128, 128]
+
+    print(f"Total parameters: {sum(p.numel() for p in model.parameters()):,}")

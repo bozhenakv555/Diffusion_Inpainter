@@ -54,13 +54,13 @@ def test():
     print("Testing on:", device)
 
     dataset_path = "D:/diffusion_inpainting/data/trainPlaces365"
-    weights_path = "test_unet_weights.pth"
+    weights_path = "36k_test_unet_weights.pth"
     patch_size = 128
     timesteps_num = 1000
 
     #nacitame dataset a zoberieme si ukazkovy obrazok
     dataset = InpaintingDataset(image_dir=dataset_path, patch_size=patch_size)
-    idx = 10 #index obrazka v datasete 
+    idx = 999 #index obrazka v datasete 
     x_0, mask, x_masked = dataset[idx]
 
     #dataset[0] vracia 3D tenzor [C, H, W], ale model caka 4D [B, C, H, W] -> unsqueeze(0) prida rozmer batchu (B=1, lebo testujeme pre 1 obr) na index 0 a .to(device) to presunie na GPU/CPU

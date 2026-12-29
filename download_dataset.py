@@ -13,8 +13,9 @@ ds = load_dataset("dpdl-benchmark/Places365-Validation", split="train")
 ds = ds.shuffle(seed=42)
 
 #kolko obrazkov chceme ulozit na zaciatok (napr. 10000 pre rychly start, alebo len(ds) pre vsetkych 36500)
-max_images = 10000 
-val_count = int(max_images * 0.1) #10 % do val, 90 % do train
+max_images = len(ds)
+#val_count = int(max_images * 0.1) #10 % do val, 90 % do train
+val_count = 1000 # nechame rovnako ako minule, aby sa neprekryvali train a val
 
 saved = 0
 for item in ds:
@@ -28,7 +29,9 @@ for item in ds:
         continue
         
     target_dir = val_dir if saved < val_count else train_dir
-    img.save(os.path.join(target_dir, f"img_{saved:05d}.jpg"), quality=95)
+    target_path = os.path.join(target_dir, f"img_{saved:05d}.jpg")
+    if not os.path.exists(target_path):
+        img.save(target_path, quality=95)
     saved += 1
     
     if saved % 500 == 0:

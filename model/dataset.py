@@ -10,11 +10,11 @@ def generate_brush_mask(h: int = 128, w: int = 128):
     mask_img = Image.new("L", (w, h), 0)  #grayscale (L) img with height h & width w, filled with black(0)
     draw = ImageDraw.Draw(mask_img) #drawing tool (brush/pen) attached to mask_img so draw.line/ellipse modifies it directly
 
-    strokes_num = random.randint(1, 5) 
+    strokes_num = random.randint(1, 8) 
 
-    for brush_stroke in range(strokes_num): #spravime 1-5 tahov pre masku
-        brush_width = random.randint(10, 20)
-        pINstr_num = random.randint(3, 90) 
+    for brush_stroke in range(strokes_num): #spravime 1-8 tahov pre masku
+        brush_width = random.randint(20, 35) #hrubsi stetec (namiesto 10, 20)
+        pINstr_num = random.randint(40, 120) #dlhsie tahy (namiesto 3, 90)
         #pick a starting point - px somewhere inside the img (step from the border = 10% of pixels):
         x = random.randint(int(0.1 * w), int(0.9 * w))
         y = random.randint(int(0.1 * h), int(0.9 * h))
